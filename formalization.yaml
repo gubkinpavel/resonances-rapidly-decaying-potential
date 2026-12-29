@@ -1,0 +1,285 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Resonance sets of compactly supported and rapidly decaying potentials on the line"
+  description: >-
+    Lean formalization of a description of the resonance sets of Schrödinger operators on the line
+    with real square integrable potentials that are compactly supported or satisfy an integral
+    condition with the weight exp(c|x|^(1+delta)). The resonances are the zeros of the Jost function
+    in the open lower half-plane. The theorems characterize the multisets contained in a resonance
+    set by a resonance-free region and a density condition, characterize the full resonance sets by
+    a regularized logarithmic potential of the resonances, and determine the possible finite changes
+    of a resonance set and their effect on Sobolev regularity. For these classes compactness of the
+    support is equivalent to the Blaschke condition on the resonances (Backus' conjecture) and to
+    linear growth of their counting function. Sharp examples and versions for potentials with
+    eigenvalues are included.
+  authors: ["Pavel Gubkin"]
+  responsible_maintainers: ["Pavel Gubkin"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.SP"]
+  msc2020: ["34L25", "34L40", "30D15", "30D35", "47A40"]
+sources:
+  - title: "Resonance sets of compactly supported and rapidly decaying potentials on the line"
+    authors: ["Pavel Gubkin"]
+    type: "paper"
+    id: "rapidly_decaying_potential.tex"
+    location: "Section 1, Propositions 4.2, 6.1, 9.4 and 10.5, Lemma 8.2, Theorem 11.1, Appendix A"
+    relationship: "formalizes"
+    note: >-
+      Manuscript bundled with the repository. According to its AI disclosure, all its results were
+      obtained in interaction with AI models of Anthropic (Claude Opus 5.5, Claude Opus 5.6, Claude
+      Fable 5.2) and OpenAI (Astra 6.2, Astra 6.3), the same models helped to write the first draft,
+      and the details of the proofs have not been checked by a human.
+  - title: "Resonance sets of superexponentially decreasing potentials on the line"
+    authors: ["Pavel Gubkin"]
+    type: "paper"
+    id: "companion manuscript, cited as [PartI]"
+    relationship: "background"
+    note: >-
+      Its results on the direct and inverse scattering problems have a separate Lean
+      formalization, parts of which are copied into this library.
+  - title: "The Breit-Wigner series for noncompactly supported potentials on the line"
+    authors: ["Aidan Backus"]
+    type: "paper"
+    id: "arXiv:2005.13765"
+    location: "Conjecture 1.4"
+    relationship: "background"
+related_formalizations:
+  - id: "https://github.com/gubkinpavel/resonances-decaying-potential"
+    relationship: "builds-on"
+    note: >-
+      Lean formalization of the companion manuscript [PartI], by the same author. The modules on the
+      direct problem, on the Marchenko equation and on the criterion for compact support are adapted
+      copies of its modules. The copies are part of this repository, so there is no dependency on it.
+status:
+  scope: >-
+    All 39 theorems stated in Challenge.lean are proved. They cover all theorems of Section 1,
+    Propositions 4.2, 6.1, 9.4 and 10.5, Lemma 8.2, Theorem 11.1, the examples of Section 6 and
+    Appendix A. Section 6 is formalized as existence statements: the potentials have the properties
+    claimed in the manuscript but are not the particular potentials given there, and the explicit
+    rate (6.2) is not stated. Not included: the equivalence of (1.12) and (1.13), which is not needed
+    in the proofs; the equivalence with (9.8) as a separate statement, although it is used (module
+    Gevrey); part (3) of Corollary 1.9 with eigenvalues and the remark on flips in Theorem A.2, which
+    are special cases of change_iff_eigen; the last remark of Section 1.5 on kB(k) of finite order; the numerical example
+    and the remarks in Sections 7.5, 9 and 11.4; and the identification of resonances with poles of
+    the resolvent. In Lean the resonances are defined as zeros of the Jost function.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: "Lean and Mathlib via Lake in the local repository."
+  spend_usd: "not tracked"
+  notes: >-
+    Pavel Gubkin supplied the manuscript. The AI agent drafted the statements, the proof route and
+    the project instructions, and wrote all proofs in autonomous sessions. The author decided the
+    scope and answered the agent's questions, and chose not to review the statements.
+fidelity:
+  divergences: >-
+    Statements. The Jost function is defined by its characteristic property; existence and uniqueness
+    are separate theorems. Theorem 1.7 and Proposition 4.2 are stated without the assumption that the
+    potential is square integrable, which makes them more general. Bounds O(.) at infinity are stated
+    for all arguments at least one, which is equivalent for monotone counting functions. The quotient
+    formula (1.19) is multiplied by the denominators, and the infimum in (1.23) is replaced by the
+    inequality for all x > 0. In condition (A.1) the value at a removable singularity is expressed
+    by a limit. Proofs. Section 3 and Lemma 4.1 are proved without subharmonic functions. The Jost
+    function is factorized by Hadamard's theorem over the zeros in the lower half-plane; the bound
+    w(k) = 2ik + O(1) at the points k = ir controls the coefficient of k in the exponent, and with it
+    the growth of w and the Blaschke sum. The Blaschke condition gives n(r) = O(r^2), and exponential
+    type follows from the quotient w(k)/w(-k) of products of genus two. In the proof that exponential
+    type implies compact support, the Paley-Wiener argument is replaced by a lower bound for the
+    canonical product on horizontal segments. In Proposition 9.3 the inverse scattering theorem for
+    square integrable potentials is not cited. The data are approximated by data that decay in
+    horizontal strips, the approximating potentials are bounded in a weighted L^2 space by the
+    Marchenko formula on horizontal lines and a trace inequality, and the potential is obtained as a
+    weak limit. In Lemma 8.2 the signs are chosen for the zeros in each disc separately, the
+    logarithmic potential is a finite sum over dyadic scales, and the factor is a limit of factors in
+    growing discs by Montel's theorem. Theorems 1.1 and 1.4, sufficiency: the interpolation problem is
+    solved on the line for both classes by a weighted estimate for the d-bar equation, which is proved
+    in the library for explicit smooth weights. Hörmander's theorem, the half-line theorem of Belov
+    and Gubkin and the Darboux transformation are not used. Necessity: the Poisson sums are estimated
+    by means of finite Blaschke products. Theorem 1.2 is derived from Lemma 8.2, Proposition 9.3 and
+    the criterion for compact support instead of Korotyaev's theorem. Proposition 10.5: the density of
+    the resonances follows from Hadamard's formula on the imaginary axis, Jensen's formula and a
+    Tauberian argument instead of the theorem on zeros of functions of the Cartwright class. Theorem
+    1.5: the passage between the sums of inverse powers and the derivatives of the entire function
+    uses a recursion for Taylor coefficients instead of the Faa di Bruno formula. Theorem 1.6, second
+    part: the counterexample is a sparse sum of translated blocks with explicit Fourier transforms.
+    Section 6.1: for orders greater than one the potential is obtained from Theorem 1.4 applied to a
+    multiset on the negative imaginary axis; for order one the integral of exp(-ikt - cosh t) is taken
+    for -2ikB instead of B.
+    Proposition 6.1: the product (6.3) is replaced by a sparse series of exponentials with zeros on
+    the lines Im k = -H_j. Zeros near these lines are found by the minimum modulus principle, which
+    gives a sequence of resonances sufficient for the lower limit (6.4); their number is not
+    computed. For N = 4 the inverse problem is solved for numerators that decay like |k|^(-3) in
+    horizontal strips.
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: >-
+    No person has reviewed the statements. The AI agent that wrote the proofs compared each statement
+    of Challenge.lean with the manuscript after the proofs were completed and found no difference
+    other than those listed in this file.
+alignment:
+  namespace: "RapidDecay"
+  statements:
+    - source: "Section 1.1, inclusions of the classes"
+      lean: "RapidDecay.class_inclusions"
+      module: "Challenge"
+      status: "proved"
+    - source: "Section 1.1, Jost solutions"
+      lean: "RapidDecay.existsUnique_jost"
+      module: "Challenge"
+      status: "proved"
+    - source: "Section 1.1, Jost function"
+      lean: "RapidDecay.jostFunction_spec"
+      module: "Challenge"
+      status: "proved"
+    - source: "Section 1.1 and Appendix A, zeros in the upper half-plane"
+      lean: "RapidDecay.res_upper"
+      module: "Challenge"
+      status: "proved"
+    - source: "Section 1.3, g = -2 log|T|"
+      lean: "RapidDecay.logPot_transmission"
+      module: "Challenge"
+      status: "proved"
+    - source: "Section 1.3, uniqueness of (m,Q)"
+      lean: "RapidDecay.logPot_unique"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 1.1"
+      lean: "RapidDecay.subset_compact_iff"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 1.2"
+      lean: "RapidDecay.full_compact_iff"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proposition 10.5"
+      lean: "RapidDecay.compact_more"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 1.3"
+      lean: "RapidDecay.order_bounds"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proposition 4.2"
+      lean: "RapidDecay.convExponent_eq_order"
+      module: "Challenge"
+      status: "proved"
+    - source: "Section 6.1, prescribed order"
+      lean: "RapidDecay.exists_order"
+      module: "Challenge"
+      status: "proved"
+    - source: "Section 6.1, order one"
+      lean: "RapidDecay.exists_order_one"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proposition 6.1"
+      lean: "RapidDecay.strip_sharp"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 1.4, criterion"
+      lean: "RapidDecay.subset_decay_iff"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 1.4, last assertion"
+      lean: "RapidDecay.subset_decay_continuous"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 1.5"
+      lean: "RapidDecay.full_decay_iff"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proposition 9.4"
+      lean: "RapidDecay.full_decay_iff_deriv"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 1.6, criterion"
+      lean: "RapidDecay.full_smooth_iff"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 1.6, second part"
+      lean: "RapidDecay.weight_sharp"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 8.2"
+      lean: "RapidDecay.symmetric_factorization"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 1.7"
+      lean: "RapidDecay.rigid"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 1.7, last assertion"
+      lean: "RapidDecay.rigid_smooth"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 1.8, criterion"
+      lean: "RapidDecay.change_iff"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 1.8, last assertions"
+      lean: "RapidDecay.change_spec"
+      module: "Challenge"
+      status: "proved"
+    - source: "Corollary 1.9"
+      lean: "RapidDecay.change_pair"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 11.1 (1), (2)"
+      lean: "RapidDecay.sobolev_change"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 11.1 (1), last assertion"
+      lean: "RapidDecay.no_pair_change"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 11.1 (3)"
+      lean: "RapidDecay.sobolev_change_iff"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 1.10"
+      lean: "RapidDecay.compactSupport_tfae"
+      module: "Challenge"
+      status: "proved"
+    - source: "Section 1.5, Backus' conjecture in the decay classes"
+      lean: "RapidDecay.backus"
+      module: "Challenge"
+      status: "proved"
+    - source: "Section 1.5, last paragraph"
+      lean: "RapidDecay.expType_tfae"
+      module: "Challenge"
+      status: "proved"
+    - source: "Appendix A, subsets"
+      lean: "RapidDecay.subset_iff_eigen"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem A.2 for Theorem 1.2"
+      lean: "RapidDecay.full_compact_iff_eigen"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem A.2 for Theorem 1.5"
+      lean: "RapidDecay.full_decay_iff_eigen"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem A.2 for Proposition 9.4"
+      lean: "RapidDecay.full_decay_iff_deriv_eigen"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem A.2 for Theorem 1.6"
+      lean: "RapidDecay.full_smooth_iff_eigen"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem A.1, smooth potentials"
+      lean: "RapidDecay.rigid_smooth_eigen"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem A.2 for Theorems 1.8 and 11.1 (3)"
+      lean: "RapidDecay.change_iff_eigen"
+      module: "Challenge"
+      status: "proved"
